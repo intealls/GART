@@ -1,0 +1,42 @@
+# Derived from https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=vmtouch-git
+
+# Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
+
+pkgname=gm-vmtouch
+pkgver=1.3.1.r19.gaf86e27
+pkgrel=1
+pkgdesc="Uses vmtouch to load GroovyMAME and libraries into RAM with a systemd service"
+arch=('i686' 'x86_64')
+url="https://hoytech.com/vmtouch/"
+license=('BSD')
+depends=('glibc')
+makedepends=('git' 'perl')
+provides=("vmtouch=$pkgver")
+conflicts=('vmtouch')
+source=("git+https://github.com/hoytech/vmtouch.git")
+sha256sums=('SKIP')
+
+
+pkgver() {
+  cd "vmtouch"
+
+  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+  cd "vmtouch"
+
+  make
+}
+
+package() {
+  install -Dm644 "../gm-vmtouch.service" -t "$pkgdir/usr/lib/systemd/system"
+
+  cd "vmtouch"
+
+  make \
+    DESTDIR="$pkgdir" \
+    PREFIX="/usr" \
+    install
+  install -Dm644 "LICENSE" -t "$pkgdir/usr/share/licenses/vmtouch"
+}

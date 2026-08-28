@@ -1,0 +1,21 @@
+# build artifacts
+*.o
+*.a
+*.so
+build/
+
+# mame build output
+mame
+mame64
+
+# logs & temp
+*.log
+*.tmp
+*~
+
+# python
+__pycache__/
+*.pyc
+
+# os cruft
+.DS_Store

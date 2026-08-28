@@ -1,0 +1,10 @@
+[Unit]
+Description=Load MAME and required libraries into RAM with vmtouch
+ConditionPathExists=/usr/lib/mame/groovymame
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c 'vmtouch -f -L /usr/lib/mame/groovymame $(ldd /usr/lib/mame/groovymame | awk "/=>/ {print $$3}")'
+
+[Install]
+WantedBy=multi-user.target
